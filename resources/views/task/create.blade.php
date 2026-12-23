@@ -5,7 +5,7 @@
 
     <!-- Back Breadcrumb -->
     <div class="mb-6">
-        <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
+        <a href="{{route("tasks.index")}}" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
             </svg>
@@ -21,18 +21,18 @@
         </div>
 
         <div class="p-6 sm:p-8">
-            <!-- Validation Errors Box (Yahan @if($errors->any()) lagayein) -->
-            <!--
+            @if($errors->any())
             <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">
                 <p class="font-semibold mb-1">Please fix the following errors:</p>
                 <ul class="list-disc list-inside space-y-0.5 text-xs">
                     <li>The title field is required.</li>
                 </ul>
             </div>
-            -->
+                
+            @endif
 
-            <form action="#" method="POST" class="space-y-6">
-                <!-- @csrf yahan lagayein -->
+            <form action="{{route("tasks.store")}}" method="POST" class="space-y-6">
+                @csrf 
 
                 <!-- Title Input -->
                 <div>
@@ -50,7 +50,7 @@
 
                 <!-- Action Buttons -->
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
-                    <a href="#" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-semibold transition-colors">
+                    <a href="{{route("tasks.index")}}" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-semibold transition-colors">
                         Cancel
                     </a>
                     <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-lg shadow-indigo-600/20 transition-all active:scale-95">
