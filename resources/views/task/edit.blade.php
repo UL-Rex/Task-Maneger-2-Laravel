@@ -5,7 +5,7 @@
 
     <!-- Back Breadcrumb -->
     <div class="mb-6">
-        <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
+        <a href="{{route("tasks.index")}}" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
             </svg>
@@ -27,7 +27,8 @@
             <!-- Validation Errors Box yahan lagayein -->
 
             <form action="{{route("tasks.update", $task->id)}}" method="POST" class="space-y-6">
-                <!-- @csrf aur @method('PUT') yahan lagayein -->
+                @csrf 
+                @method('PUT') 
 
                 <!-- Title Input -->
                 <div>

@@ -64,7 +64,7 @@ class TaskController extends Controller
     public function update(Request $request, Task $task)
     {
         $request->validate([
-            "title" => "required|string|max:100|unique:tasks, title," . $task->id,
+            "title" => "required|string|max:100|unique:tasks,title," . $task->id,
             "description" => "nullable|string|max:255"
         ]);
 
