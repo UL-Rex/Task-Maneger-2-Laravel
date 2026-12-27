@@ -177,8 +177,7 @@ Open your browser and visit: **`http://127.0.0`**
 ## 👨‍💻 Author
 
 **Your Name**
-- GitHub: [@YOUR-USERNAME](https://github.com)
-- LinkedIn: [Your LinkedIn Profile](https://linkedin.com)
+- GitHub: [UL Rex](https://github.com/UL-REX)
 
 ---
 
