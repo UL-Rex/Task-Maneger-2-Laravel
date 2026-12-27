@@ -20,8 +20,8 @@
             </a>
         </div>
 
-        {{-- <!-- Success Alert Banner (Session message ke liye @if lagayein) --> --}}
-        <!--
+            @if (session('success'))
+                
                 <div class="flex items-center justify-between p-4 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 shadow-sm">
                     <div class="flex items-center gap-3">
                         <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-600">
@@ -32,15 +32,17 @@
                         <p class="text-sm font-medium">Task created successfully!</p>
                     </div>
                 </div>
-                -->
+            @endif    
 
         <!-- Quick Stats Bar (Optional: Aap in numbers ko dynamic bhi kar sakte hain ya static rehne dein) -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                                    
                 <div>
                     <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Total Tasks</p>
-                    <p class="text-2xl font-bold text-slate-900 mt-1">12</p>
+                    <p class="text-2xl font-bold text-slate-900 mt-1">{{$tasks->count()}}</p>
                 </div>
+                
                 <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -52,7 +54,7 @@
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
                 <div>
                     <p class="text-xs font-medium text-amber-500 uppercase tracking-wider">In Progress</p>
-                    <p class="text-2xl font-bold text-slate-900 mt-1">5</p>
+                    <p class="text-2xl font-bold text-slate-900 mt-1">{{$tasks->where("is_completed", false)->count()}}</p>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -64,7 +66,7 @@
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
                 <div>
                     <p class="text-xs font-medium text-emerald-500 uppercase tracking-wider">Completed</p>
-                    <p class="text-2xl font-bold text-slate-900 mt-1">7</p>
+                    <p class="text-2xl font-bold text-slate-900 mt-1">{{$tasks->where("is_completed", true)->count()}}</p>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
