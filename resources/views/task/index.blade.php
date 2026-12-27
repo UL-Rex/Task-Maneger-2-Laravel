@@ -22,17 +22,17 @@
 
         {{-- <!-- Success Alert Banner (Session message ke liye @if lagayein) --> --}}
         <!--
-            <div class="flex items-center justify-between p-4 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 shadow-sm">
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-600">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                        </svg>
+                <div class="flex items-center justify-between p-4 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-600">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium">Task created successfully!</p>
                     </div>
-                    <p class="text-sm font-medium">Task created successfully!</p>
                 </div>
-            </div>
-            -->
+                -->
 
         <!-- Quick Stats Bar (Optional: Aap in numbers ko dynamic bhi kar sakte hain ya static rehne dein) -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -101,11 +101,20 @@
                                 </td>
                                 <td class="py-4 px-6">
                                     <!-- Pending Badge -->
-                                    <span
-                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200/60">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                                        Pending
-                                    </span>
+                                    @if ($task->is_completed)
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                            Complete
+                                        </span>
+                                    @else
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200/60">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                            Pending
+                                        </span>
+                                    @endif
+
                                 </td>
                                 <td class="py-4 px-6 text-right">
                                     <div class="inline-flex items-center justify-end gap-2">
@@ -121,7 +130,8 @@
                                         </a>
 
                                         <!-- Delete Form/Button -->
-                                        <form action="{{route("tasks.destroy", $task->id)}}" method="post" onsubmit="return confirm('delete confirmation!')">
+                                        <form action="{{ route('tasks.destroy', $task->id) }}" method="post"
+                                            onsubmit="return confirm('delete confirmation!')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" title="Delete Task"
